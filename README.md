@@ -4,7 +4,7 @@ SIPus Antri adalah aplikasi manajemen antrean puskesmas dan klinik kesehatan ber
 
 🔗 Tautan Desain Figma
 
-📌 https://www.figma.com/design/khbnBevvilNPCwJZ228HIV/SiPus-Antri?node-id=0-1&t=8idPZ3uBqKt8Ko0F-1
+📌 [https://www.figma.com/design/khbnBevviNPCwJZ228HlV/SiPus-Antri?node-id=0-1&t=8idPZ3uBqKt8Ko0F-1]
 
 🚀 Fitur Utama (Halaman Login)
 
@@ -23,11 +23,11 @@ Layout Responsif & Bebas Overflow: Tampilan UI diadaptasi menggunakan scroll vie
 Proyek ini mengadopsi pola desain clean code MVC untuk pemisahan tanggung jawab yang jelas (Separation of Concerns):
 
 sipus_antri/
-├── lib/
-│   ├── controllers/      # Logika bisnis & validasi (login_controller.dart)
-│   ├── models/           # Pemodelan entitas data (user_model.dart)
-│   ├── views/            # Render antarmuka UI pengguna (login_page.dart)
-│   └── main.dart         # Entry point aplikasi Flutter
+└── lib/
+    ├── controllers/      # Logika bisnis & validasi (login_controller.dart)
+    ├── models/           # Pemodelan entitas data (user_model.dart)
+    ├── views/            # Render antarmuka UI pengguna (login_page.dart)
+    └── main.dart         # Entry point aplikasi Flutter
 
 
 Model (user_model.dart): Mengurus pemetaan data kredensial akun pengguna.
