@@ -21,14 +21,14 @@ Layout Responsif & Bebas Overflow: Tampilan UI diadaptasi menggunakan scroll vie
 🏛️ Arsitektur Proyek: Model-View-Controller (MVC)
 
 Proyek ini mengadopsi pola desain clean code MVC untuk pemisahan tanggung jawab yang jelas (Separation of Concerns):
-
+'''text
 sipus_antri/
 └── lib/
     ├── controllers/      # Logika bisnis & validasi (login_controller.dart)
     ├── models/           # Pemodelan entitas data (user_model.dart)
     ├── views/            # Render antarmuka UI pengguna (login_page.dart)
     └── main.dart         # Entry point aplikasi Flutter
-
+'''
 
 Model (user_model.dart): Mengurus pemetaan data kredensial akun pengguna.
 
