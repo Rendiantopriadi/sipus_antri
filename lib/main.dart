@@ -1,12 +1,32 @@
 import 'package:flutter/material.dart';
-import 'views/login_page.dart'; // Menghubungkan langsung ke View halaman login Anda
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'views/login_page.dart';
+import 'views/home_page.dart';
+import 'providers/doctor_provider.dart';
+import 'utils/shared_pref_helper.dart';
+
+import 'services/notification_service.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await NotificationService.initialize();
+
+  final isLogin = await SharedPrefHelper.getLogin();
+
+  runApp(
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => DoctorProvider())],
+      child: MyApp(isLogin: isLogin),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  final bool isLogin;
+
+  const MyApp({super.key, required this.isLogin});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +34,7 @@ class MyApp extends StatelessWidget {
       title: 'SIPus Antri',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: true),
-      home: const LoginPage(), // Mengarahkan tampilan utama ke LoginPage Anda
+      home: isLogin ? const HomePage() : const LoginPage(),
     );
   }
 }

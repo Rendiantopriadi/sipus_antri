@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
+import '../views/home_page.dart';
+import '../utils/shared_pref_helper.dart';
+import '../services/notification_service.dart';
 
 class LoginController {
   // GlobalKey digunakan untuk mengontrol status validasi widget Form
@@ -17,48 +20,68 @@ class LoginController {
     if (value == null || value.isEmpty) {
       return "Email atau Nomor HP tidak boleh kosong";
     }
-    // Validasi sederhana: minimal 4 karakter untuk menghindari input asal
+
     if (value.length < 4) {
       return "Masukkan Email atau Nomor HP yang valid";
     }
+
     return null;
   }
 
-  // Validasi input Password
+  // Validasi Password
   String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return "Password tidak boleh kosong";
     }
+
     if (value.length < 6) {
       return "Password minimal harus 6 karakter";
     }
+
     return null;
   }
 
-  // Aksi utama saat tombol Masuk ditekan
-  void performLogin(BuildContext context) {
-    // Memicu semua fungsi 'validator' di dalam Form secara serentak
-    if (formKey.currentState!.validate()) {
-      // Jika lolos validasi, bungkus data ke dalam objek Model
-      final user = UserModel(
-        emailOrPhone: emailController.text,
-        password: passwordController.text,
-      );
-
-      // Tampilkan feedback snackbar sukses di bagian bawah layar
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            "Validasi Berhasil! Masuk sebagai: ${user.emailOrPhone}",
-          ),
-          backgroundColor: Colors.green[600],
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+  // Fungsi Login
+  Future<void> performLogin(BuildContext context) async {
+    if (!formKey.currentState!.validate()) {
+      return;
     }
+
+    final user = UserModel(
+      emailOrPhone: emailController.text,
+      password: passwordController.text,
+    );
+
+    // Simpan status login
+    await SharedPrefHelper.saveLogin(true);
+
+    await NotificationService.showNotification(
+      title: "SIPus Antri",
+      body: "Login berhasil. Selamat datang!",
+    );
+
+    if (!context.mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Selamat datang, ${user.emailOrPhone}"),
+        backgroundColor: Colors.green,
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 1),
+      ),
+    );
+
+    await Future.delayed(const Duration(seconds: 1));
+
+    if (!context.mounted) return;
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const HomePage()),
+    );
   }
 
-  // Membersihkan controller dari memori internal gawai saat halaman ditutup
+  // Membersihkan Controller
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
